@@ -1,6 +1,6 @@
 import streamlit as st
 
-from recommender import recommend
+import recommender
 import pickle
 
 movies = pickle.load(open("movies.pkl","rb"))
@@ -11,6 +11,6 @@ movie = st.selectbox(
 )
 
 if st.button("Recommend"):
-    recommendations = recommend(movie)
+    recommendations = recommender.recommend(movie)
     for m in recommendations:
         st.write(m)
